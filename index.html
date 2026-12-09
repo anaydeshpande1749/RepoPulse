@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="RepoPulse - Explore GitHub profiles and analyze repositories, stars, forks and programming languages.">
+
+    <title>RepoPulse | GitHub Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">⚡</span>
+            RepoPulse
+        </a>
+
+        <span class="nav-tag">GITHUB INTELLIGENCE</span>
+
+        <a href="https://github.com" target="_blank"
+           rel="noopener noreferrer" class="github-link">
+            GitHub ↗
+        </a>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="eyebrow">DEVELOPER ANALYTICS PLATFORM</div>
+
+            <h1>Explore the world of <span>GitHub.</span></h1>
+
+            <p>
+                Discover developers, analyze repositories and
+                explore open-source projects.
+            </p>
+
+            <form class="search-box" id="searchForm">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter GitHub username..."
+                    autocomplete="off"
+                    aria-label="GitHub username"
+                    required
+                >
+
+                <button type="submit" id="searchButton">
+                    Search →
+                </button>
+            </form>
+
+            <div class="search-hint">
+                Try searching: <button class="suggestion" data-user="torvalds">torvalds</button>
+                <button class="suggestion" data-user="gaearon">gaearon</button>
+                <button class="suggestion" data-user="sindresorhus">sindresorhus</button>
+            </div>
+        </section>
+
+        <section id="status" class="status" aria-live="polite"></section>
+
+        <section id="dashboard" class="dashboard" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">DEVELOPER OVERVIEW</div>
+                    <h2>Profile Overview</h2>
+                </div>
+
+                <a id="profileLink" class="outline-link"
+                   target="_blank" rel="noopener noreferrer">
+                    View GitHub Profile ↗
+                </a>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-main">
+                    <img id="avatar" class="avatar" alt="GitHub avatar">
+
+                    <div class="profile-info">
+                        <h2 id="name">Developer</h2>
+                        <a id="usernameLink" target="_blank"
+                           rel="noopener noreferrer"></a>
+                        <p id="bio"></p>
+
+                        <div class="profile-meta">
+                            <span id="location"></span>
+                            <a id="blog" target="_blank"
+                               rel="noopener noreferrer"></a>
+                            <span id="joined"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-icon">📦</span>
+                    <p>Repositories</p>
+                    <h2 id="repoCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">👥</span>
+                    <p>Followers</p>
+                    <h2 id="followers">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">🔗</span>
+                    <p>Following</p>
+                    <h2 id="following">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">📝</span>
+                    <p>Public Gists</p>
+                    <h2 id="gists">0</h2>
+                </div>
+
+            </div>
+
+            <section class="languages-section">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">TECHNOLOGY STACK</div>
+                        <h2>Languages Used</h2>
+                    </div>
+                </div>
+
+                <div id="languages" class="languages-grid"></div>
+            </section>
+
+            <section class="repositories-section">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">OPEN SOURCE ACTIVITY</div>
+                        <h2>Repositories</h2>
+                        <p id="repoSubtitle"></p>
+                    </div>
+                </div>
+
+                <div class="repo-controls">
+                    <input
+                        type="text"
+                        id="repoSearch"
+                        placeholder="Search repositories..."
+                        aria-label="Search repositories"
+                    >
+
+                    <select id="sortRepos" aria-label="Sort repositories">
+                        <option value="updated">Recently Updated</option>
+                        <option value="stars">Most Stars</option>
+                        <option value="forks">Most Forks</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+
+                <div id="repositories" class="repositories-grid"></div>
+
+                <p id="emptyRepos" class="empty-state" hidden>
+                    No matching repositories found.
+                </p>
+
+                <button id="loadMore" class="load-more" hidden>
+                    Load More Repositories
+                </button>
+
+            </section>
+
+        </section>
+
+        <footer>
+            <p>Built with ❤️ using HTML, CSS, JavaScript & GitHub REST API</p>
+            <p>RepoPulse © 2026</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
